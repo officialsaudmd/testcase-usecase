@@ -9,17 +9,12 @@ class WeatherService:
 
     @staticmethod
     async def fetch_weather(city: str):
-        params = {
-            "q": city,
-            "appid": settings.OPENWEATHER_API_KEY,
-            "units": "metric"
-        }
+        params = {"q": city, "appid": settings.OPENWEATHER_API_KEY, "units": "metric"}
 
         try:
             async with httpx.AsyncClient(timeout=10.0) as client:
                 response = await client.get(
-                    settings.OPENWEATHER_BASE_URL,
-                    params=params
+                    settings.OPENWEATHER_BASE_URL, params=params
                 )
 
             if response.status_code != 200:
@@ -36,7 +31,7 @@ class WeatherService:
                 "feels_like": data["main"]["feels_like"],
                 "humidity": data["main"]["humidity"],
                 "weather": data["weather"][0]["description"],
-                "wind_speed": data["wind"]["speed"]
+                "wind_speed": data["wind"]["speed"],
             }
 
         except Exception as ex:
